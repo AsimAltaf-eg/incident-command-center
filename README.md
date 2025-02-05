@@ -13,3 +13,14 @@ make check
 make run
 ```
 
+Open <http://localhost:8081>. The UI uses the local-only responder token.
+
+Create an incident from the terminal:
+
+```bash
+curl -s -X POST http://localhost:8081/api/incidents \
+  -H 'Authorization: Bearer demo-responder-token' \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Checkout latency","severity":"sev2"}'
+```
+
