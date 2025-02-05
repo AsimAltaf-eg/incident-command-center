@@ -24,3 +24,18 @@ curl -s -X POST http://localhost:8081/api/incidents \
   -d '{"title":"Checkout latency","severity":"sev2"}'
 ```
 
+Append an event using the returned incident ID:
+
+```bash
+curl -s -X POST http://localhost:8081/api/incidents/INCIDENT_ID/events \
+  -H 'Authorization: Bearer demo-responder-token' \
+  -H 'Content-Type: application/json' \
+  -d '{"kind":"decision","author":"on-call","message":"Fail traffic over to region B"}'
+```
+
+An SSE client may reconnect with `Last-Event-ID`; retained events after that ID
+are replayed before live delivery. Slow consumers are disconnected instead of
+blocking incident writers.
+
+## Production extensions
+
