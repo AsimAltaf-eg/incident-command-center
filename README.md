@@ -39,3 +39,7 @@ blocking incident writers.
 
 ## Production extensions
 
+The domain and transport layers are separated so PostgreSQL or NATS can replace
+the in-memory event store. Before internet exposure, use an identity provider,
+TLS termination, durable persistence and per-user authorization.
+
