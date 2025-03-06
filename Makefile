@@ -7,3 +7,5 @@ test:
 check: test
 	go vet ./...
 run:
+	go run ./cmd/incidentd
+
