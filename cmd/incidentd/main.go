@@ -1,3 +1,6 @@
+"""
+Enhanced main module.
+"""
 package main
 
 import (
