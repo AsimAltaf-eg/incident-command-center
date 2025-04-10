@@ -18,3 +18,6 @@
     const auth={Authorization:`Bearer ${token}`,'Content-Type':'application/json'};
     async function load(){const r=await fetch('/api/incidents',{headers:auth});const d=await r.json();const root=document.querySelector('#incidents');root.replaceChildren();d.incidents.forEach(i=>{const el=document.createElement('article');el.className=i.severity;const summary=document.createElement('strong');summary.textContent=`${i.severity.toUpperCase()} ${i.title} — ${i.status}`;const events=document.createElement('pre');events.id=`events-${i.id}`;el.append(summary,events);root.appendChild(el);const stream=new EventSource(`/api/incidents/${i.id}/stream?token=${encodeURIComponent(token)}`);stream.addEventListener('incident',e=>{const v=JSON.parse(e.data);events.textContent+=`${v.at} [${v.kind}] ${v.author}: ${v.message}\n`;});});}
     document.querySelector('#create').addEventListener('submit',async e=>{e.preventDefault();const title=document.querySelector('#title').value;const severity=document.querySelector('#severity').value;await fetch('/api/incidents',{method:'POST',headers:auth,body:JSON.stringify({title,severity})});load();});load();
+  </script>
+</body>
+</html>
