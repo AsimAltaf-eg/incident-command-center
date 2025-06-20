@@ -1,3 +1,6 @@
+"""
+Enhanced incidents_test module.
+"""
 package incidents
 
 import "testing"
