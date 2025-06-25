@@ -1,3 +1,6 @@
+"""
+Enhanced incidents module.
+"""
 package incidents
 
 import (
