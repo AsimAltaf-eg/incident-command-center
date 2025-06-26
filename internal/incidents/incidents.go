@@ -1,4 +1,3 @@
-// Section: core logic
 package incidents
 
 import (
@@ -286,11 +285,5 @@ func writeJSON(w http.ResponseWriter, status int, value any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(value)
-}
-
-func randomID() string {
-	var value [10]byte
-	_, _ = rand.Read(value[:])
-	return hex.EncodeToString(value[:])
 }
 
