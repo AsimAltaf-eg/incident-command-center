@@ -1,4 +1,2 @@
 package incidents
 
-import "testing"
-
