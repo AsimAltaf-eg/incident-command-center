@@ -1,6 +1,4 @@
-"""
-Enhanced incidents module.
-"""
+// Section: core logic
 package incidents
 
 import (
