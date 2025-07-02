@@ -1,4 +1,3 @@
-// Section: core logic
 package incidents
 
 import "testing"
